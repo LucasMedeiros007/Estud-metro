@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=Moirai+One&display=swap");
+
+.moirai-one-regular {
+  font-family: "Moirai One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7f7f7;
+  height: 100dvh;
+  font-size: 7rem;
+}
+
+.horas,
+.minutos,
+.segundos {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  cursor: ns-resize;
+  display: inline-block;
+  padding: 0px 12px;
+
+  /* animação */
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.horas,
+.minutos,
+.segundos,
+.espacamento {
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+}
+
+@media (max-width: 540px) {
+  body {
+    font-size: 5rem;
+  }
+}
+@media (max-width: 417px) {
+  body {
+    font-size: 3.52rem;
+  }
+}
