@@ -178,6 +178,7 @@ let timer;
 // });
 function addDoubleAction(root, callback) {
   let lastTap = 0;
+  let doubleTapTimeout = null;
 
   // Mobile (double tap)
   root.addEventListener("touchend", function (e) {
@@ -185,7 +186,17 @@ function addDoubleAction(root, callback) {
     const delta = now - lastTap;
 
     if (delta < 300 && delta > 0) {
-      callback(e); // dispara sua função
+      // impedir segundo toque de disparar outra vez
+      if (doubleTapTimeout) {
+        clearTimeout(doubleTapTimeout);
+        doubleTapTimeout = null;
+      }
+      callback(e);
+    } else {
+      // se não for double tap, só registra o tempo
+      doubleTapTimeout = setTimeout(() => {
+        doubleTapTimeout = null;
+      }, 300);
     }
 
     lastTap = now;
@@ -201,6 +212,8 @@ function addDoubleAction(root, callback) {
 
 addDoubleAction(document, (e) => {
   if (e.target !== horas && e.target !== minutos && e.target !== segundos) {
+    clearInterval(timer); // <------- ADICIONE ISTO
+
     timer = setInterval(rodarCronometro, 1000);
 
     contHoras = +horas.innerText;
